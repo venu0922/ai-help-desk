@@ -88,5 +88,43 @@
     "title": "Set a restock alert",
     "keywords": ["out of stock", "back in stock", "restock", "sold out", "stock alert", "notify me"],
     "answer": "On a sold-out product page, select Notify me and enter your email address. Papertrail will email you if the item comes back in stock."
+  },
+
+  {
+    "id": "missing-confirmation-email",
+    "title": "Find a missing order confirmation email",
+    "keywords": ["order confirmation", "confirmation email", "no confirmation email", "never got my confirmation"],
+    "answer": "Check your spam folder and the email address you entered at checkout. If your order appears in your account, open it and select Resend confirmation."
+  },
+  {
+    "id": "wrong-item",
+    "title": "Report a wrong item",
+    "keywords": ["wrong item", "received the wrong item", "sent me the wrong product", "ordered something else"],
+    "answer": "Open the order and select Report a problem. Choose Incorrect item and attach a photo of what you received so support can compare it with the order."
+  },
+  {
+    "id": "duplicate-charge",
+    "title": "Report a duplicate charge",
+    "keywords": ["charged twice", "duplicate charge", "double charge", "two charges for one order"],
+    "answer": "Check whether both charges are marked completed in your payment app. If both are completed, open the order and report a billing issue with the dates and amounts of the charges."
+  },
+  {
+    "id": "store-pickup",
+    "title": "Check if store pickup is available",
+    "keywords": ["store pickup", "collect my order", "pickup in person", "click and collect"],
+    "answer": "Papertrail is an online-only shop. Orders are delivered to the address you enter at checkout."
+  },
+  {
+    "id": "notebook-sizes",
+    "title": "Find notebook dimensions",
+    "keywords": ["notebook dimensions", "notebook size", "size of the notebook", "a5 notebook"],
+    "answer": "Open the notebook's product page and look under Specifications for its dimensions. If a notebook comes in several sizes, select a size to see its measurements."
+  },
+  {
+    "id": "delivered-package-missing",
+    "title": "Find a package marked delivered",
+    "keywords": ["marked delivered", "says delivered but", "delivered but not received", "package never arrived"],
+    "answer": "Check the delivery photo or notes on the carrier's tracking page, then look around the delivery address. If you still cannot find the package, open the order and select Report a problem."
   }
 ]
+
