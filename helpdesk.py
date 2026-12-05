@@ -10,6 +10,13 @@ from urllib.request import Request, urlopen
 FAQ_PATH = Path(__file__).parent / "data" / "faq.json"
 DEFAULT_MODEL = "gpt-6-luna"
 RESPONSES_URL = "https://api.openai.com/v1/responses"
+HTTP_ERROR_MESSAGES = {
+    400: "OpenAI rejected the request (HTTP 400).",
+    401: "OpenAI rejected the API key (HTTP 401). Check the key in this terminal.",
+    403: "OpenAI denied access (HTTP 403). Check your project and model permissions.",
+    404: "OpenAI could not find the requested model or resource (HTTP 404).",
+    429: "OpenAI returned HTTP 429. Check your API quota or rate limit.",
+}
 
 DRAFT_INSTRUCTIONS = """
 Write a short, friendly support reply using only the supplied FAQ answers.
@@ -34,6 +41,7 @@ class TicketResult:
     status: str
     message: str
     sources: tuple[Article, ...] = ()
+    details: str = ""
 
 
 def load_faq() -> list[Article]:
@@ -62,6 +70,27 @@ def find_articles(ticket: str, articles: list[Article]) -> list[Article]:
             ranked.append((longest, len(shared), article))
     ranked.sort(key=lambda match: (-match[0], -match[1], match[2].id))
     return [article for _, _, article in ranked[:3]]
+
+
+def api_error_details(error: HTTPError, api_key: str) -> str:
+    """Read a short diagnostic without showing credentials from error bodies."""
+    try:
+        with error:
+            if error.code == 401:
+                return ""
+            body = json.loads(error.read(8192))
+    except (OSError, ValueError):
+        return ""
+
+    if not isinstance(body, dict):
+        return ""
+    reported_error = body.get("error")
+    message = reported_error.get("message") if isinstance(reported_error, dict) else body.get("detail")
+    if not isinstance(message, str):
+        return ""
+    message = message.replace(api_key, "[redacted]")
+    message = re.sub(r"\bsk-[a-z0-9_*-]+", "[redacted]", message, flags=re.IGNORECASE)
+    return " ".join(message.split())[:400]
 
 
 def analyze_ticket(
@@ -111,10 +140,11 @@ def analyze_ticket(
         with urlopen(request, timeout=25) as response:
             body = json.load(response)
     except HTTPError as error:
-        return TicketResult("error", f"OpenAI returned HTTP {error.code}. Check your API setup and retry.")
+        message = HTTP_ERROR_MESSAGES.get(error.code, f"OpenAI returned HTTP {error.code}.")
+        return TicketResult("error", message, details=api_error_details(error, api_key))
     except (URLError, TimeoutError):
         return TicketResult("error", "Could not reach OpenAI. Check your connection and retry.")
-    except (ValueError, UnicodeError):
+    except ValueError:
         return TicketResult("error", "OpenAI returned an unreadable response. Try again.")
 
     if not isinstance(body, dict) or body.get("status") != "completed":

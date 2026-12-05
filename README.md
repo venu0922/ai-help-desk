@@ -19,11 +19,14 @@ The app opens in your browser. Click **Track a shipment** and **Analyze ticket**
 With an OpenAI API key, set the environment variable in PowerShell before starting Streamlit. Use a placeholder in shared screenshots and keep the actual key out of source files and Git. Live mode sends the ticket text and up to three FAQ articles to OpenAI, so use fictional tickets for the demo.
 
 ```powershell
-$env:OPENAI_API_KEY = 'your-api-key'
+$apiKey = Read-Host 'Paste your OpenAI API key' -AsSecureString
+$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', $apiKey).Password
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 Select **OpenAI API** under **Drafting mode** before clicking **Analyze ticket**. The default model is `gpt-6-luna`. You can set `OPENAI_MODEL` to another Responses API model that supports structured outputs. [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) · [GPT-6 Luna model reference](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+If live mode shows an HTTP error, look beneath the error box for the provider's diagnostic. HTTP 400 means OpenAI rejected the request. The detail can identify a parameter or project setting to check. [OpenAI API error guide](https://developers.openai.com/api/docs/guides/error-codes)
 
 ## How it works
 

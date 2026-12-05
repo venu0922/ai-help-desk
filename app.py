@@ -71,6 +71,8 @@ def show_workspace(articles):
         st.warning(f"Added to the review queue. {result.message}")
     else:
         st.error(result.message)
+        if result.details:
+            st.text(result.details)
 
 
 def show_review_queue():
