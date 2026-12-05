@@ -1,0 +1,92 @@
+[
+  {
+    "id": "track-order",
+    "title": "Track a shipment",
+    "keywords": ["track my order", "tracking number", "track package", "tracking", "shipment status", "where is my package", "where is my order"],
+    "answer": "Open Orders in your Papertrail account and select Track shipment. You can also use the tracking link in your shipping confirmation email. Allow up to 24 hours after the email for the carrier to show its first scan."
+  },
+  {
+    "id": "shipping-time",
+    "title": "Standard shipping times",
+    "keywords": ["shipping time", "shipping take", "shipping times", "delivery estimate", "days to deliver", "when will it arrive", "how long does delivery", "standard shipping"],
+    "answer": "Standard shipping takes 3 to 5 business days after dispatch. The estimate excludes weekends and holidays. Check the shipping confirmation email for the dispatch date."
+  },
+  {
+    "id": "change-address",
+    "title": "Change an order's delivery address",
+    "keywords": ["change my address", "wrong address", "change address", "change delivery address", "shipping address", "edit delivery address", "address typo"],
+    "answer": "Before an order ships, open Orders, choose the order, and select Edit address. If the order has shipped, use its tracking link to ask the carrier about delivery options."
+  },
+  {
+    "id": "cancel-order",
+    "title": "Cancel an order",
+    "keywords": ["cancel my order", "cancel this order", "cancel an order", "cancel order", "order cancellation", "stop my order", "cancel"],
+    "answer": "Open Orders and select Cancel order if the button is available. The button disappears once the order is packed. If the order ships, you can check the returns policy after delivery."
+  },
+  {
+    "id": "return-item",
+    "title": "Start a return",
+    "keywords": ["return an item", "return item", "start a return", "send it back", "send back", "return window", "returns policy", "return", "returns"],
+    "answer": "You can request a return of an unused item within 30 days of delivery. In Orders, open the delivered order and select Start a return to get a return label."
+  },
+  {
+    "id": "refund-status",
+    "title": "Check refund timing",
+    "keywords": ["refund", "refund status", "refund pending", "refund timing", "money back", "refund take", "refund missing"],
+    "answer": "After a return is accepted, a refund is issued to your original payment method. It typically appears within 5 to 10 business days. You can see whether it has been issued in the order details."
+  },
+  {
+    "id": "download-invoice",
+    "title": "Download an invoice",
+    "keywords": ["invoice", "receipt", "download invoice", "invoice copy", "proof of purchase", "billing receipt"],
+    "answer": "Open Orders, select the completed order, and choose Download invoice to save a PDF copy."
+  },
+  {
+    "id": "reset-password",
+    "title": "Reset your password",
+    "keywords": ["forgot my password", "forgot password", "reset password", "reset my password", "password reset", "password"],
+    "answer": "Select Forgot password on the sign-in page and enter the email address on your account. Open the reset link in your inbox within 30 minutes and choose a new password. Check your spam folder if the email is missing."
+  },
+  {
+    "id": "change-email",
+    "title": "Change your account email",
+    "keywords": ["change my email", "change email", "new email address", "edit account email", "update email", "update my email"],
+    "answer": "Go to Account settings and choose Change email. Enter the new address and confirm it using the link sent to that inbox."
+  },
+  {
+    "id": "apply-discount",
+    "title": "Use a discount code",
+    "keywords": ["discount code", "coupon", "promo code", "voucher", "coupon code", "apply discount"],
+    "answer": "Enter your discount code in the Promo code field at checkout and select Apply. Apply it before paying. Papertrail allows one code per order."
+  },
+  {
+    "id": "payment-methods",
+    "title": "Accepted payment methods",
+    "keywords": ["payment methods", "ways to pay", "payment options", "debit card", "credit card", "pay with a card", "paypal"],
+    "answer": "Papertrail accepts Visa, Mastercard, and PayPal at checkout. The available methods are shown before you place the order."
+  },
+  {
+    "id": "damaged-item",
+    "title": "Report an item that arrived damaged",
+    "keywords": ["damaged", "arrived broken", "broken item", "torn cover", "damaged item", "received damaged"],
+    "answer": "Within 7 days of delivery, open the order and select Report a problem. Upload a photo of the damage so the support team can review replacement options."
+  },
+  {
+    "id": "missing-item",
+    "title": "Report an item missing from the box",
+    "keywords": ["missing item", "item missing", "missing from my order", "missing from the box", "part of my order", "box was missing"],
+    "answer": "Check your order details for a second shipment. If the missing item is marked delivered, open the order and select Report a problem, then identify the missing item."
+  },
+  {
+    "id": "international-shipping",
+    "title": "Check international delivery availability",
+    "keywords": ["international shipping", "ship internationally", "international delivery", "ship overseas", "deliver abroad", "countries do you ship"],
+    "answer": "Papertrail currently ships to India. Enter your delivery postcode at checkout to check delivery availability."
+  },
+  {
+    "id": "restock-alert",
+    "title": "Set a restock alert",
+    "keywords": ["out of stock", "back in stock", "restock", "sold out", "stock alert", "notify me"],
+    "answer": "On a sold-out product page, select Notify me and enter your email address. Papertrail will email you if the item comes back in stock."
+  }
+]
